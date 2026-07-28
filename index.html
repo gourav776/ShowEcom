@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechVerse • Electronics Ecom Demo</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fa;
+            color: #0b1a2e;
+            padding: 1.5rem;
+        }
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2.8rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 20, 40, 0.25);
+            overflow: hidden;
+        }
+
+        /* ----- NAV ----- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.8rem;
+            background: white;
+            border-bottom: 1px solid #eef2f8;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #0b1a2e;
+        }
+        .logo i {
+            color: #2563eb;
+            margin-right: 6px;
+        }
+        .logo span {
+            background: #2563eb;
+            color: white;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-left: 4px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2a44;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 1.4rem;
+            font-size: 1.2rem;
+            color: #1f2a44;
+        }
+        .nav-icons i {
+            cursor: default;
+            transition: 0.2s;
+        }
+        .nav-icons i:hover {
+            color: #2563eb;
+            transform: scale(1.05);
+        }
+        .badge-icon {
+            position: relative;
+        }
+        .badge-icon::after {
+            content: '5';
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #2563eb;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 30px;
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 2.5rem 2.8rem 3rem 2.8rem;
+            gap: 2.5rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+        }
+        .hero-content {
+            flex: 1 1 45%;
+        }
+        .hero-content .tag {
+            display: inline-block;
+            background: #e6edfe;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            border: 1px solid #cddefa;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            color: #0b1a2e;
+            margin-bottom: 0.8rem;
+        }
+        .hero-content h1 i {
+            color: #2563eb;
+            font-weight: 300;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #3d4f6a;
+            max-width: 440px;
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 12px 24px -10px #2563eb99;
+            cursor: default;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: none;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px -10px #2563ebcc;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #dce2ec;
+            color: #1f2a44;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            transition: 0.2s;
+            cursor: default;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-outline i {
+            color: #2563eb;
+        }
+        .btn-outline:hover {
+            border-color: #2563eb;
+            background: #f5f9ff;
+        }
+        .hero-visual {
+            flex: 1 1 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .demo-card {
+            width: 100%;
+            max-width: 520px;
+            background: #eef2f8;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.3);
+            transition: 0.3s;
+            border: 1px solid #ffffff40;
+        }
+        .demo-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 55px -10px #1f2a4433;
+        }
+        .demo-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+        .demo-card .card-badge {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eaeef5;
+        }
+        .card-badge span {
+            font-weight: 600;
+            color: #0b1a2e;
+        }
+        .card-badge i {
+            color: #2563eb;
+            background: #e6edfe;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* ----- CATEGORY STRIP ----- */
+        .category-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.5rem 2.8rem;
+            background: #fafcff;
+            border-top: 1px solid #eef2f8;
+            border-bottom: 1px solid #eef2f8;
+        }
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #2f405b;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .category-item i {
+            font-size: 1.6rem;
+            color: #2563eb;
+            opacity: 0.8;
+        }
+
+        /* ----- PRODUCT GRID (electronics) ----- */
+        .product-section {
+            padding: 2.8rem 2.8rem 3rem 2.8rem;
+            background: white;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: #0b1a2e;
+        }
+        .section-header p {
+            color: #4a5f7a;
+            font-size: 1rem;
+        }
+        .section-header .view-all {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: default;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .section-header .view-all:hover {
+            border-bottom-color: #2563eb;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem 1.2rem 1.5rem 1.2rem;
+            border: 1px solid #eaeef5;
+            transition: 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+        }
+        .product-card:hover {
+            border-color: #c4d4ed;
+            box-shadow: 0 20px 35px -12px rgba(0, 20, 40, 0.08);
+            transform: translateY(-6px);
+            background: #fbfdff;
+        }
+        .product-img {
+            background: #eef3fa;
+            border-radius: 20px;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.04);
+        }
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .product-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0b1a2e;
+        }
+        .product-info .price {
+            font-weight: 700;
+            color: #2563eb;
+            background: #e6edfe;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .product-rating {
+            margin-top: 0.5rem;
+            color: #f59e0b;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .product-rating span {
+            color: #6b7f99;
+            margin-left: 4px;
+            font-weight: 400;
+        }
+        .product-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            margin-top: 0.3rem;
+        }
+        .product-badge.sale {
+            background: #ef4444;
+        }
+        .product-badge.new {
+            background: #22c55e;
+        }
+
+        /* ----- TESTIMONIALS ----- */
+        .testimonial-section {
+            padding: 2.5rem 2.8rem 3rem 2.8rem;
+            background: #fafcff;
+            border-top: 1px solid #eef2f8;
+        }
+        .testimonial-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            color: #0b1a2e;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 28px;
+            border: 1px solid #eaeef5;
+            transition: 0.2s;
+        }
+        .testimonial-card:hover {
+            border-color: #c4d4ed;
+            box-shadow: 0 12px 24px -12px rgba(0, 20, 40, 0.06);
+        }
+        .testimonial-card .stars {
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+        .testimonial-card p {
+            font-size: 0.95rem;
+            color: #1f2a44;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+        .testimonial-card .user {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .testimonial-card .user img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #dce2ec;
+        }
+        .testimonial-card .user .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .testimonial-card .user .handle {
+            font-size: 0.75rem;
+            color: #6b7f99;
+        }
+
+        /* ----- BLOG ----- */
+        .blog-section {
+            padding: 2.5rem 2.8rem 3rem 2.8rem;
+            background: white;
+            border-top: 1px solid #eef2f8;
+        }
+        .blog-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            color: #0b1a2e;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .blog-card {
+            background: #fafcff;
+            padding: 1.5rem;
+            border-radius: 28px;
+            border: 1px solid #eaeef5;
+            transition: 0.2s;
+        }
+        .blog-card:hover {
+            border-color: #c4d4ed;
+            transform: translateY(-4px);
+        }
+        .blog-card .blog-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #eef3fa;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .blog-card .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .blog-card h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #0b1a2e;
+        }
+        .blog-card p {
+            color: #4a5f7a;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .blog-card .meta {
+            color: #6b7f99;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ----- BRAND STORY ----- */
+        .brand-story {
+            padding: 2.5rem 2.8rem 3rem 2.8rem;
+            background: #f8fbff;
+            border-top: 1px solid #eef2f8;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        .brand-story .story-text {
+            flex: 1 1 50%;
+        }
+        .brand-story .story-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b1a2e;
+            margin-bottom: 1rem;
+        }
+        .brand-story .story-text p {
+            color: #3d4f6a;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+        .brand-story .story-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+        }
+        .brand-story .story-stats div {
+            text-align: center;
+        }
+        .brand-story .story-stats .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2563eb;
+        }
+        .brand-story .story-stats .label {
+            font-size: 0.8rem;
+            color: #6b7f99;
+        }
+        .brand-story .story-visual {
+            flex: 1 1 40%;
+        }
+        .brand-story .story-visual img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 20, 40, 0.15);
+        }
+
+        /* ----- FOOTER ----- */
+        .footer {
+            padding: 2rem 2.8rem 1.8rem 2.8rem;
+            background: #fafcff;
+            border-top: 1px solid #e6ecf3;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #3d4f6a;
+        }
+        .footer .copy {
+            font-size: 0.9rem;
+        }
+        .footer .social i {
+            font-size: 1.2rem;
+            margin-left: 1.4rem;
+            color: #5b6f84;
+            transition: 0.2s;
+            cursor: default;
+        }
+        .footer .social i:hover {
+            color: #2563eb;
+            transform: scale(1.1);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 820px) {
+            .navbar {
+                padding: 1.2rem 1.5rem;
+                justify-content: center;
+            }
+            .nav-links {
+                gap: 1rem;
+                justify-content: center;
+            }
+            .hero {
+                padding: 1.8rem 1.5rem;
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .demo-card {
+                max-width: 100%;
+            }
+            .category-strip {
+                padding: 1.2rem 1.5rem;
+                justify-content: center;
+            }
+            .product-section {
+                padding: 1.8rem 1.5rem;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+            .testimonial-section {
+                padding: 1.8rem 1.5rem;
+            }
+            .blog-section {
+                padding: 1.8rem 1.5rem;
+            }
+            .brand-story {
+                padding: 1.8rem 1.5rem;
+                flex-direction: column;
+            }
+            .brand-story .story-stats {
+                justify-content: center;
+            }
+            .footer {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+                padding: 1.8rem 1.5rem;
+            }
+            .footer .social i {
+                margin: 0 0.6rem;
+            }
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 0.6rem;
+            }
+            .container {
+                border-radius: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- NAV -->
+        <nav class="navbar">
+            <div class="logo"><i class="fas fa-microchip"></i> Tech<span>Verse</span></div>
+            <div class="nav-links">
+                <a href="#">Home</a><a href="#">Shop</a><a href="#">New</a><a href="#">Deals</a><a href="#">About</a><a href="#">Blog</a>
+            </div>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-shopping-cart badge-icon"></i>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tag"><i class="fas fa-bolt" style="margin-right: 4px;"></i>  next-gen tech</span>
+                <h1>Power up <br /><i>your</i> setup</h1>
+                <p>Discover the latest electronics — from flagship smartphones to immersive audio. Quality gear for every need.</p>
+                <div class="hero-buttons">
+                    <span class="btn-primary"><i class="fas fa-arrow-right"></i>  shop now</span>
+                    <span class="btn-outline"><i class="fas fa-play-circle"></i>  explore</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="demo-card">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&h=400&fit=crop&crop=center" alt="Tech demo" />
+                    <div class="card-badge">
+                        <span><i class="fas fa-star" style="color: #f59e0b;"></i> 4.8 · 2.4k+</span>
+                        <i>2026 edition</i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY STRIP -->
+        <div class="category-strip">
+            <div class="category-item"><i class="fas fa-laptop"></i> Laptops</div>
+            <div class="category-item"><i class="fas fa-mobile-alt"></i> Smartphones</div>
+            <div class="category-item"><i class="fas fa-headphones"></i> Audio</div>
+            <div class="category-item"><i class="fas fa-tablet-alt"></i> Tablets</div>
+            <div class="category-item"><i class="fas fa-watch"></i> Wearables</div>
+            <div class="category-item"><i class="fas fa-gamepad"></i> Gaming</div>
+        </div>
+
+        <!-- PRODUCT GRID (electronics) -->
+        <section class="product-section">
+            <div class="section-header">
+                <div><h2>🔥 Bestsellers</h2><p>top-rated electronics this month</p></div>
+                <span class="view-all">view all <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i></span>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=400&fit=crop&crop=center" alt="laptop" /></div>
+                    <div class="product-info"><h4>ZenBook Pro</h4><span class="price">$1,299</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(342)</span></div>
+                    <div class="product-badge new">new</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop&crop=center" alt="phone" /></div>
+                    <div class="product-info"><h4>Pixel 9 Pro</h4><span class="price">$899</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(1.2k)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center" alt="headphones" /></div>
+                    <div class="product-info"><h4>Studio Pro</h4><span class="price">$349</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(876)</span></div>
+                    <div class="product-badge sale">sale</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=400&fit=crop&crop=center" alt="watch" /></div>
+                    <div class="product-info"><h4>Watch Ultra</h4><span class="price">$599</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(254)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=400&h=400&fit=crop&crop=center" alt="tablet" /></div>
+                    <div class="product-info"><h4>Tab S10</h4><span class="price">$649</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(431)</span></div>
+                    <div class="product-badge new">new</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=400&h=400&fit=crop&crop=center" alt="gaming" /></div>
+                    <div class="product-info"><h4>GameMax Pro</h4><span class="price">$499</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(672)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop&crop=center" alt="speaker" /></div>
+                    <div class="product-info"><h4>SoundMax 360</h4><span class="price">$199</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(523)</span></div>
+                    <div class="product-badge sale">sale</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1593642634524-b40b5baae6bb?w=400&h=400&fit=crop&crop=center" alt="monitor" /></div>
+                    <div class="product-info"><h4>Curve 34"</h4><span class="price">$429</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(189)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=400&h=400&fit=crop&crop=center" alt="earbuds" /></div>
+                    <div class="product-info"><h4>AirBuds 3</h4><span class="price">$149</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(1.1k)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop&crop=center" alt="accessory" /></div>
+                    <div class="product-info"><h4>Charger Pro</h4><span class="price">$79</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(734)</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop&crop=center" alt="camera" /></div>
+                    <div class="product-info"><h4>Action Cam 4K</h4><span class="price">$299</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(312)</span></div>
+                    <div class="product-badge new">new</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1593642634524-b40b5baae6bb?w=400&h=400&fit=crop&crop=center" alt="keyboard" /></div>
+                    <div class="product-info"><h4>Mech Keyboard</h4><span class="price">$129</span></div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(467)</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonial-section">
+            <h2>What our tech community says</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“The ZenBook Pro is an absolute beast. Handles everything I throw at it with ease.”</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="user" />
+                        <div><div class="name">David Chen</div><div class="handle">@davidc · verified</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“The sound quality on the Studio Pro is unmatched. Best investment for music lovers.”</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="user" />
+                        <div><div class="name">Sophia Kim</div><div class="handle">@sophiak · verified</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“Fast shipping, great customer support, and the Pixel 9 Pro camera is insane.”</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="user" />
+                        <div><div class="name">Marcus Johnson</div><div class="handle">@marcusj · verified</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“The Watch Ultra is a game-changer. Battery life and features are top-tier.”</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="user" />
+                        <div><div class="name">Elena Rodriguez</div><div class="handle">@elenar · verified</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG -->
+        <section class="blog-section">
+            <h2><i class="fas fa-pen-fancy" style="color: #2563eb; margin-right: 8px;"></i> Tech insights</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop" alt="tech" /></div>
+                    <h4>Top 5 laptops for 2026</h4>
+                    <p>From ultra-portable to powerhouse machines, here's what to buy this year.</p>
+                    <div class="meta">by Alex · 5 min read</div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop" alt="phone" /></div>
+                    <h4>Smartphone camera wars</h4>
+                    <p>Which flagship takes the best photo? We put them to the test.</p>
+                    <div class="meta">by Maya · 7 min read</div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="audio" /></div>
+                    <h4>Wireless audio guide</h4>
+                    <p>Everything you need to know about choosing the perfect headphones.</p>
+                    <div class="meta">by James · 4 min read</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND STORY -->
+        <section class="brand-story">
+            <div class="story-text">
+                <h2>Built for the future.</h2>
+                <p>TechVerse was founded with a mission to make cutting-edge technology accessible. We carefully curate products that combine innovation, design, and reliability.</p>
+                <div class="story-stats">
+                    <div><div class="num">25k+</div><div class="label">customers</div></div>
+                    <div><div class="num">99%</div><div class="label">satisfaction</div></div>
+                    <div><div class="num">62</div><div class="label">countries</div></div>
+                </div>
+            </div>
+            <div class="story-visual">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&h=400&fit=crop" alt="brand story" />
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="copy">&copy; 2026 <strong>TechVerse</strong> — electronics ecom demo</div>
+            <div class="social">
+                <i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-tiktok"></i><i class="fab fa-github"></i>
+            </div>
+        </footer>
+
+    </div>
+</body>
+</html>
